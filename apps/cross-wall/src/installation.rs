@@ -62,7 +62,7 @@ fn integration() -> Result<(Integration<'static>, Locations), String> {
             id: "cross-wall",
             name: NAME,
             comment: "Browse wallpapers and set them on your desktop",
-            open_label: "Open in crossWall",
+            open_label: None,
             categories: "Graphics;Utility;",
             // The launcher path survives updates; a version folder's does not.
             executable: dir.join(identity().launcher_exe()),
