@@ -1,0 +1,323 @@
+{
+  "title": "an-dr agents",
+  "keep": true,
+  "schemaVersion": 1,
+  "sections": {
+    "workflow": {
+      "schemaVersion": 1,
+      "flow": "Spec",
+      "phase": "COMMIT",
+      "baseBranch": "main",
+      "baseCommit": "6deeb35a4a0725d23f4f32f5ff43f2e4844dd729",
+      "featureBranch": "feature/local-folder-sources",
+      "requirements": {
+        "goal": "Allow adding local folders as wallpaper sources and adding wallpapers from them to the library",
+        "constraints": "Frame thread never waits on disk; source folders are read-only; copied files land atomically in the wallpaper folder root (ADR-003) without overwriting; skip dotfiles and symlinks; deduplicate already-kept items; works completely offline.",
+        "done": "Users can add and remove local folder sources in Settings and add one from Browse; local folders appear in the Browse source picker and recursively list supported images with filename/path search, shape, and min resolution filters; thumbnails, preview, Apply, Add to library, and Like work; copied images land in the library root without duplicates; docs and tests updated and cargo test --workspace passes.",
+        "outOfScope": "Moving or deleting files inside a local source folder; bulk Add all import; preserving source subfolder structure in the library; live watching of local source folders."
+      },
+      "currentIncrementId": "960bc961d2d741fc9ded0fb93fe79dc8",
+      "commitBaseline": "6deeb35a4a0725d23f4f32f5ff43f2e4844dd729",
+      "increments": [
+        {
+          "id": "960bc961d2d741fc9ded0fb93fe79dc8",
+          "number": 1,
+          "status": "verified",
+          "scope": "sources-library",
+          "description": "Expose Orientation/MinSize::accepts in cross-wall-sources, expose is_image and add add_photo_named in cross-wall-library, and update architecture and library use-case docs"
+        },
+        {
+          "id": "210541cea42a4fc0863fdbe2952bb2d3",
+          "number": 2,
+          "status": "planned",
+          "scope": "local-source-core",
+          "description": "Add local_sources to Settings, implement local_source scanner/filter, extend Browse and Librarian with local folder sources and copy-to-library, and update browse use-case docs"
+        },
+        {
+          "id": "c778641f942347e485fbc22ad4c32583",
+          "number": 3,
+          "status": "planned",
+          "scope": "local-source-ui",
+          "description": "Add Shown::Folder and wire local folder sources into Settings, Browse, Tiles, Preview, and Shared, and update README"
+        }
+      ],
+      "requests": [
+        {
+          "id": "6b84d339b4174a6aafabab25872f8904",
+          "number": 1,
+          "text": "Add local folders as a wallpaper source and allow adding wallpapers from local folders to the library"
+        }
+      ],
+      "questions": [
+        {
+          "id": "2c2a25b073fe40f8aa49845a66970060",
+          "number": 1,
+          "status": "answered",
+          "text": "Where should local folder sources be added and removed (Settings + Browse, Settings only, or Browse only)?",
+          "answer": "Settings and Browse: manage list (add/remove) in a Local sources card in Settings, plus an Add folder shortcut in Browse."
+        },
+        {
+          "id": "7e5cedd7074b4ae18e6ba73ea5f62471",
+          "number": 2,
+          "status": "answered",
+          "text": "How should adding a wallpaper from a local folder to the library work (copy to root, copy preserving subfolders, or copy + move)?",
+          "answer": "Copy to library root: copies image into wallpaper folder root leaving source folder untouched, matching online downloads and ADR-003."
+        },
+        {
+          "id": "868e8bfec81b4b5080d85528bf6f0447",
+          "number": 3,
+          "status": "answered",
+          "text": "Should local folder sources scan subfolders recursively and filter by filename/path in Search?",
+          "answer": "Recursive scan + filename/path search: includes images in subfolders; typing in Search filters by file and subfolder names."
+        },
+        {
+          "id": "ec6d022fd6684d7c9b1274510cba8fb3",
+          "number": 4,
+          "status": "answered",
+          "text": "Should adding to the library be per wallpaper only (Add + Like) or also include a bulk Add all visible action?",
+          "answer": "Per wallpaper (Add + Like): each tile and preview gets Add to library and Like buttons, matching online sources."
+        }
+      ],
+      "approvals": [
+        {
+          "gate": "design-approved",
+          "incrementId": null,
+          "note": "Yes — approve this design and proceed to planning and implementation.",
+          "approvedAt": "2026-12-21T12:24:12.4818640Z"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-21T12:17:19.8223880Z",
+          "action": "start",
+          "detail": "Started Spec workflow."
+        },
+        {
+          "at": "2026-12-21T12:17:21.9846690Z",
+          "action": "set-branch",
+          "detail": "Reassigned base feature/local-folder-sources -> main; work branch None -> feature/local-folder-sources."
+        },
+        {
+          "at": "2026-12-21T12:17:23.5642620Z",
+          "action": "add-request",
+          "detail": "Recorded request 1: Add local folders as a wallpaper source and allow adding wallpapers from local folders to the library"
+        },
+        {
+          "at": "2026-12-21T12:18:18.5459190Z",
+          "action": "add-question",
+          "detail": "Recorded question 1: Where should local folder sources be added and removed (Settings + Browse, Settings only, or Browse only)?"
+        },
+        {
+          "at": "2026-12-21T12:18:20.2918350Z",
+          "action": "add-question",
+          "detail": "Recorded question 2: How should adding a wallpaper from a local folder to the library work (copy to root, copy preserving subfolders, or copy + move)?"
+        },
+        {
+          "at": "2026-12-21T12:18:21.6795860Z",
+          "action": "add-question",
+          "detail": "Recorded question 3: Should local folder sources scan subfolders recursively and filter by filename/path in Search?"
+        },
+        {
+          "at": "2026-12-21T12:18:23.2202220Z",
+          "action": "add-question",
+          "detail": "Recorded question 4: Should adding to the library be per wallpaper only (Add + Like) or also include a bulk Add all visible action?"
+        },
+        {
+          "at": "2026-12-21T12:21:59.2237270Z",
+          "action": "answer-question",
+          "detail": "Answered question 1."
+        },
+        {
+          "at": "2026-12-21T12:22:01.0619440Z",
+          "action": "answer-question",
+          "detail": "Answered question 2."
+        },
+        {
+          "at": "2026-12-21T12:22:02.9162400Z",
+          "action": "answer-question",
+          "detail": "Answered question 3."
+        },
+        {
+          "at": "2026-12-21T12:22:04.9420240Z",
+          "action": "answer-question",
+          "detail": "Answered question 4."
+        },
+        {
+          "at": "2026-12-21T12:22:07.1964940Z",
+          "action": "set-requirement",
+          "detail": "Set constraints."
+        },
+        {
+          "at": "2026-12-21T12:22:09.7469380Z",
+          "action": "set-requirement",
+          "detail": "Set done."
+        },
+        {
+          "at": "2026-12-21T12:22:11.9366200Z",
+          "action": "set-requirement",
+          "detail": "Set outOfScope."
+        },
+        {
+          "at": "2026-12-21T12:22:14.6875740Z",
+          "action": "advance",
+          "detail": "Advanced from INTAKE to DESIGN."
+        },
+        {
+          "at": "2026-12-21T12:23:05.4317320Z",
+          "action": "set-handoff",
+          "detail": "Updated the handoff's goal."
+        },
+        {
+          "at": "2026-12-21T12:23:06.8820630Z",
+          "action": "set-handoff",
+          "detail": "Updated the handoff's done."
+        },
+        {
+          "at": "2026-12-21T12:23:08.2474180Z",
+          "action": "set-handoff",
+          "detail": "Updated the handoff's next."
+        },
+        {
+          "at": "2026-12-21T12:23:09.7821060Z",
+          "action": "set-handoff",
+          "detail": "Updated the handoff's decisions."
+        },
+        {
+          "at": "2026-12-21T12:23:11.4636030Z",
+          "action": "add-note",
+          "detail": "Notebook #1 (decision)."
+        },
+        {
+          "at": "2026-12-21T12:24:12.4823700Z",
+          "action": "approve",
+          "detail": "Approved design-approved during DESIGN."
+        },
+        {
+          "at": "2026-12-21T12:24:15.1463720Z",
+          "action": "advance",
+          "detail": "Advanced from DESIGN to SPLIT."
+        },
+        {
+          "at": "2026-12-21T12:24:27.5621310Z",
+          "action": "add-increment",
+          "detail": "Inserted increment 1: sources-library"
+        },
+        {
+          "at": "2026-12-21T12:24:30.4446900Z",
+          "action": "add-increment",
+          "detail": "Inserted increment 2: local-source-core"
+        },
+        {
+          "at": "2026-12-21T12:24:33.2074670Z",
+          "action": "add-increment",
+          "detail": "Inserted increment 3: local-source-ui"
+        },
+        {
+          "at": "2026-12-21T12:24:36.2652560Z",
+          "action": "advance",
+          "detail": "Advanced from SPLIT to DOCS."
+        },
+        {
+          "at": "2026-12-21T12:24:39.1278600Z",
+          "action": "advance",
+          "detail": "Advanced from DOCS to BUILD."
+        },
+        {
+          "at": "2026-12-21T12:25:16.0347400Z",
+          "action": "advance",
+          "detail": "Advanced from BUILD to VERIFY."
+        },
+        {
+          "at": "2026-12-21T12:25:55.8694570Z",
+          "action": "advance",
+          "detail": "Advanced from VERIFY to COMMIT."
+        }
+      ],
+      "handoff": {
+        "goal": "Add local folders as read-only wallpaper sources in Browse and allow copying/liking wallpapers from them into the library root",
+        "done": [
+          "Inspected sources, library, settings, browse, preview, tiles, and docs",
+          "Answered all 4 intake questions",
+          "Drafted architecture and UI design"
+        ],
+        "next": [
+          "Get user approval on DESIGN (design-approved gate)",
+          "Split into build iterations and implement"
+        ],
+        "decisions": [
+          "Keep cross-wall-sources HTTP-only and expose Orientation/MinSize::accepts",
+          "Expose cross_wall_library::is_image and add preferred filename stem support to WallpaperFolder::add_photo",
+          "Represent local source items as Shown::Folder(FolderPhoto) with deterministic local-<hash> credit IDs for deduplication",
+          "Manage local sources in Settings card + Browse Add folder shortcut"
+        ]
+      },
+      "notebook": [
+        {
+          "number": 1,
+          "at": "2026-12-21T12:23:11.4636030Z",
+          "kind": "decision",
+          "text": "Local folder sources stay read-only in Browse (Shown::Folder) and copy atomically into the library root with preserved filename stem and deterministic local-<hash> credit ID for deduplication."
+        }
+      ],
+      "finishedAt": null,
+      "createdAt": "2026-12-21T12:17:19.7580180Z",
+      "updatedAt": "2026-12-21T12:25:55.8694570Z"
+    }
+  },
+  "items": [
+    {
+      "kind": "flow",
+      "label": "Spec",
+      "steps": [
+        {
+          "name": "Request",
+          "state": "done"
+        },
+        {
+          "name": "Design",
+          "state": "done"
+        },
+        {
+          "name": "Plan",
+          "state": "done"
+        },
+        {
+          "name": "Build",
+          "state": "current",
+          "status": "Commit"
+        },
+        {
+          "name": "Approval",
+          "state": "next"
+        },
+        {
+          "name": "Handover",
+          "state": "next"
+        }
+      ]
+    },
+    {
+      "kind": "progress",
+      "label": "Build iterations",
+      "done": 0,
+      "total": 3,
+      "text": "sources-library"
+    },
+    {
+      "label": "Next",
+      "text": "Get user approval on DESIGN (design-approved gate)"
+    },
+    {
+      "label": "Next",
+      "text": "Split into build iterations and implement"
+    },
+    {
+      "label": "Approved",
+      "text": "design"
+    },
+    {
+      "label": "Page",
+      "text": "tmp-agent-progress.html"
+    }
+  ]
+}
