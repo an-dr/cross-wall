@@ -252,6 +252,20 @@ impl WallpaperFolder {
         liked: bool,
         now: u64,
     ) -> Result<String, String> {
+        self.add_photo_named(credit, None, image, liked, now)
+    }
+
+    /// Saves a photo in the root using `preferred_stem` when provided and safe,
+    /// falling back to `credit.id`. A photo already kept, wherever it was moved to,
+    /// is not saved twice.
+    pub fn add_photo_named(
+        &mut self,
+        credit: &Credit,
+        preferred_stem: Option<&str>,
+        image: &[u8],
+        liked: bool,
+        now: u64,
+    ) -> Result<String, String> {
         self.check_available()?;
         if let Some(path) = self.kept_path(&credit.id) {
             if liked {
@@ -260,18 +274,9 @@ impl WallpaperFolder {
             return Ok(path);
         }
         let extension = extension_for(image);
-        // Sources already give safe ids; the folder does not rely on that.
-        let base: String = credit
-            .id
-            .chars()
-            .map(|c| {
-                if c.is_ascii_alphanumeric() || c == '-' || c == '_' {
-                    c
-                } else {
-                    '_'
-                }
-            })
-            .collect();
+        let base = preferred_stem
+            .and_then(sanitize_stem)
+            .unwrap_or_else(|| sanitize_id(&credit.id));
         let mut name = format!("{base}.{extension}");
         let mut number = 2;
         while self.root.join(&name).exists() {
@@ -480,12 +485,52 @@ pub fn is_at_or_under(key: &str, path: &str) -> bool {
     key == path || key.starts_with(&format!("{path}/"))
 }
 
-fn is_image(name: &str) -> bool {
+pub fn is_image(name: &str) -> bool {
     name.rsplit_once('.').is_some_and(|(_, extension)| {
         IMAGE_EXTENSIONS
             .iter()
             .any(|known| extension.eq_ignore_ascii_case(known))
     })
+}
+
+fn sanitize_id(id: &str) -> String {
+    // Sources already give safe ids; the folder does not rely on that.
+    let safe: String = id
+        .chars()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() || c == '-' || c == '_' {
+                c
+            } else {
+                '_'
+            }
+        })
+        .collect();
+    if safe.is_empty() {
+        "wallpaper".to_string()
+    } else {
+        safe
+    }
+}
+
+fn sanitize_stem(stem: &str) -> Option<String> {
+    let cleaned: String = stem
+        .chars()
+        .map(|c| {
+            if FORBIDDEN.contains(&c) || c.is_control() {
+                '_'
+            } else {
+                c
+            }
+        })
+        .collect();
+    let trimmed = cleaned
+        .trim_start_matches(['.', ' '])
+        .trim_end_matches(['.', ' ']);
+    if trimmed.is_empty() {
+        None
+    } else {
+        Some(trimmed.to_string())
+    }
 }
 
 /// Sources do not always serve what their link's name says.

@@ -11,13 +11,13 @@ flowchart TD
   host --> apply["crates/cross-wall-apply: set the wallpaper"]
 ```
 
-| Part | Responsibility | Use cases |
-| --- | --- | --- |
-| host | Composes bones; describes every screen as a bones widget tree ([ADR-004](adr/ADR-004-screens-are-built-from-bones-widgets.md)); owns settings and paths; maps a source's photo to the credit the library keeps | all |
-| sources | One search and download call over five keyless photo sources; no UI or bones dependency | BROWSE, LIBRARY-01 |
-| library | The wallpaper folder: listing, organising, and likes and credits in its metadata file; no dependency on sources | LIBRARY, SETUP-02 |
-| apply | Detects the desktop and sets the wallpaper | APPLY-01 |
-| launcher | Stable entry point selecting the newest installed version | INSTALL, UPDATE |
+| Part     | Responsibility                                                                                                                                                                                                                                        | Use cases          |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| host     | Composes bones; describes every screen as a bones widget tree ([ADR-004](adr/ADR-004-screens-are-built-from-bones-widgets.md)); owns settings and paths; scans user-added local folder sources; maps a source's photo to the credit the library keeps | all                |
+| sources  | One search and download call over five keyless photo sources; no UI or bones dependency                                                                                                                                                               | BROWSE, LIBRARY-01 |
+| library  | The wallpaper folder: listing, organising, and likes and credits in its metadata file; no dependency on sources                                                                                                                                       | LIBRARY, SETUP-02  |
+| apply    | Detects the desktop and sets the wallpaper                                                                                                                                                                                                            | APPLY-01           |
+| launcher | Stable entry point selecting the newest installed version                                                                                                                                                                                             | INSTALL, UPDATE    |
 
 ## Guarantees
 
@@ -25,4 +25,4 @@ flowchart TD
 - The library works offline.
 - An interrupted download never appears in the library.
 - Organising never overwrites a file, and deleting goes to the system trash. An unreadable metadata file is set aside under a new name and reported, never replaced.
-- The app writes only to its own data folders, the chosen wallpaper folder, and the desktop's wallpaper setting.
+- The app writes only to its own data folders, the chosen wallpaper folder, and the desktop's wallpaper setting. Local folders added as Browse sources are read-only.

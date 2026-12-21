@@ -1,11 +1,11 @@
 # Library
 
-### UC-LIBRARY-01: Download a wallpaper
+### UC-LIBRARY-01: Keep a wallpaper from Browse
 
 - **Actor**: Wallpaper user.
-- **Goal**: Keep a photo in my wallpaper folder.
-- **Flow**: Press Download on a photo in Browse.
-- **Success**: Progress shows while it downloads, then the image is in the root of the wallpaper folder and in the Library, and opens with no network. A photo kept earlier is not saved twice, even after being moved.
+- **Goal**: Keep a photo from an online or local folder source in my wallpaper folder.
+- **Flow**: Press Download on an online photo or Add to library on a photo from a local folder source in Browse.
+- **Success**: Progress shows while it saves, then the image is in the root of the wallpaper folder and in the Library, and opens with no network. A local source file is copied without modifying the source folder. A photo kept earlier is not saved twice, even after being moved.
 
 ### UC-LIBRARY-02: Like a wallpaper
 

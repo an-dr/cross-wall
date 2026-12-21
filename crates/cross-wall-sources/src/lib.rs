@@ -104,7 +104,7 @@ pub enum Orientation {
 
 impl Orientation {
     /// For sources that cannot filter by shape. An unknown size is kept.
-    fn accepts(self, width: u32, height: u32) -> bool {
+    pub fn accepts(self, width: u32, height: u32) -> bool {
         if width == 0 || height == 0 {
             return true;
         }
@@ -143,7 +143,7 @@ impl MinSize {
     }
 
     /// An unknown size is kept: some sources do not report one.
-    fn accepts(self, width: u32, height: u32) -> bool {
+    pub fn accepts(self, width: u32, height: u32) -> bool {
         width == 0 || height == 0 || (width >= self.width && height >= self.height)
     }
 }

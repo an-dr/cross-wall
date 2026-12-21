@@ -294,6 +294,42 @@ fn image_sizes_are_read_and_a_corrupt_image_still_lists() {
     assert_eq!(size("bad.jpg"), (0, 0));
 }
 
+#[test]
+fn named_add_keeps_readable_stem_avoids_collisions_and_deduplicates() {
+    let (dir, mut f) = setup();
+    assert_eq!(
+        f.add_photo_named(&photo("local-1"), Some("Mountain View"), PNG, false, 1)
+            .unwrap(),
+        "Mountain View.png"
+    );
+    assert_eq!(
+        f.add_photo_named(&photo("local-2"), Some("Mountain View"), PNG, false, 2)
+            .unwrap(),
+        "Mountain View-2.png"
+    );
+    // Same credit id is never saved twice, even after being moved.
+    f.create_folder("", "Trips").unwrap();
+    f.move_to("Mountain View.png", "Trips").unwrap();
+    assert_eq!(
+        f.add_photo_named(&photo("local-1"), Some("Mountain View"), PNG, true, 3)
+            .unwrap(),
+        "Trips/Mountain View.png"
+    );
+    // Unsafe or empty stems sanitize cleanly or fall back to credit.id.
+    assert_eq!(
+        f.add_photo_named(&photo("local-3"), Some("..bad:name.."), b"jpeg", false, 4)
+            .unwrap(),
+        "bad_name.jpg"
+    );
+    assert_eq!(
+        f.add_photo_named(&photo("local-4"), Some("..."), b"jpeg", false, 5)
+            .unwrap(),
+        "local-4.jpg"
+    );
+    assert!(dir.path().join("Trips/Mountain View.png").is_file());
+    assert!(is_image("photo.JPG") && is_image("a.webp") && !is_image("notes.txt"));
+}
+
 /// Sends one tiny file to the real trash: `cargo test -p cross-wall-library -- --ignored`.
 #[test]
 #[ignore]
